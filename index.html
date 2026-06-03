@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard: Sistema de Recomendación Musical</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>🎵 Sistema de Recomendación de Música</h1>
+        <p>Evidencia 2 — Procesamiento de Información de Usuarios y Análisis de Algoritmos</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="card">
+            <h2>1. Diseño Metodológico de la Encuesta</h2>
+            <p>Este proyecto implementa una plataforma analítica basada en datos recolectados de una muestra poblacional de <strong>29 participantes</strong>. La encuesta recopila variables esenciales de identidad y comportamiento para entrenar un modelo predictivo de preferencias musicales:</p>
+            <ul>
+                <li><strong>Mapeo Sociodemográfico:</strong> Edad cuantitativa, Ocupación y una variable de Género de enfoque incluyente.</li>
+                <li><strong>Criterios Éticos:</strong> Implementación estricta de un <em>Aviso de Privacidad</em> transparente que garantiza el manejo confidencial y académico de las respuestas.</li>
+                <li><strong>Matriz Evaluativa:</strong> Calificación directa de piezas sonoras en una escala limpia de 0 a 5 estrellas.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>2. Ingeniería y Limpieza de Datos</h2>
+            <p>Para asegurar la estabilidad matemática del sistema, se utilizó la librería <code>pandas</code> ejecutando un ducto de limpieza automatizado:</p>
+            <ol>
+                <li><strong>Segmentación Matricial:</strong> Se separaron las columnas categóricas (como opiniones textuales secundarias) de la matriz de preferencias directas (columnas de la 5 a la 34).</li>
+                <li><strong>Normalización Numérica:</strong> Forzado de tipos continuos mediante <code>pd.to_numeric()</code> para neutralizar errores de texto embebido.</li>
+                <li><strong>Imputación de Vacíos:</strong> Reemplazo sistemático de valores ausentes (<code>NaN</code>) con el valor neutro <code>0</code>, impidiendo quiebres o sesgos numéricos en los promedios calculados.</li>
+            </ol>
+        </div>
+
+        <div class="card">
+            <h2>3. Arquitectura del Motor de Recomendación</h2>
+            <p>El motor web funciona mediante un algoritmo de <strong>Filtrado Colaborativo basado en Usuarios (User-Based Filtering)</strong>. El sistema procesa los vectores individuales de la siguiente manera:</p>
+            <pre>
+# Lógica Matemática detrás del Website
+Filtro_Grupo = Dataframe[(Gusto_Musical_Compartido) | (Rango_Edad_Cercano +/- 5 años)]
+Vector_Promedios = Filtro_Grupo[Matriz_Musical].mean()
+Top_5_Recomendaciones = Vector_Promedios.sort_values(ascending=False).head(5)
+            </pre>
+        </div>
+
+        <div class="card">
+            <h2>4. Dashboard de Resultados Dinámicos (29 Encuestados)</h2>
+            <p>La siguiente tabla interactiva despliega el análisis automatizado y las <strong>5 canciones óptimas recomendadas</strong> por el sistema para el perfil de cada participante:</p>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Identificador</th>
+                            <th>Perfil Sociodemográfico</th>
+                            <th>Preferencia Principal</th>
+                            <th>Top 5 Recomendaciones del Sistema</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+    <tr>
+        <td><strong>Usuario #1</strong></td>
+        <td><strong>Edad:</strong> 19 años<br><strong>Género:</strong> Masculino<br><strong>Ocupación:</strong> Estudiante</td>
+        <td><span class="badge">Alternativa</span></td>
+        <td><ol><li>⁠Smells Like Teen Spirit — Nirvana</li><li>⁠Blinding Lights — The Weeknd</li><li>Age of Love — Charlotte de Witte</li><li> ⁠Bad Romance — Lady Gaga</li><li>Afterlife — Tale Of Us</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #2</strong></td>
+        <td><strong>Edad:</strong> 28 años<br><strong>Género:</strong> No binario<br><strong>Ocupación:</strong> Diseñador/a</td>
+        <td><span class="badge">Trip-Hop</span></td>
+        <td><ol><li>What a Wonderful World — Louis Armstrong</li><li>Bohemian Rhapsody — Queen</li><li>⁠Rolling in the Deep — Adele</li><li>Age of Love — Charlotte de Witte</li><li>⁠Clarity — Zedd</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #3</strong></td>
+        <td><strong>Edad:</strong> 34 años<br><strong>Género:</strong> Femenino<br><strong>Ocupación:</strong> Docente</td>
+        <td><span class="badge">Clásica</span></td>
+        <td><ol><li>Bohemian Rhapsody — Queen</li><li>Atlas — ARTBAT</li><li>Age of Love — Charlotte de Witte</li><li>⁠Rolling in the Deep — Adele</li><li>⁠Sweet Child o’ Mine — Guns N’ Roses</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #4</strong></td>
+        <td><strong>Edad:</strong> 22 años<br><strong>Género:</strong> Masculino<br><strong>Ocupación:</strong> Estudiante</td>
+        <td><span class="badge">Electrónica</span></td>
+        <td><ol><li>⁠Clarity — Zedd</li><li>⁠Smells Like Teen Spirit — Nirvana</li><li>⁠Blinding Lights — The Weeknd</li><li>⁠Rolling in the Deep — Adele</li><li>Animals — Martin Garrix</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #5</strong></td>
+        <td><strong>Edad:</strong> 41 años<br><strong>Género:</strong> Prefiero no decirlo<br><strong>Ocupación:</strong> Administrador/a</td>
+        <td><span class="badge">Jazz</span></td>
+        <td><ol><li>Age of Love — Charlotte de Witte</li><li>My Favorite Things — John Coltrane</li><li>Bohemian Rhapsody — Queen</li><li>Atlas — ARTBAT</li><li>Swan Lake — Pyotr Ilyich Tchaikovsky</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #6</strong></td>
+        <td><strong>Edad:</strong> 25 años<br><strong>Género:</strong> Femenino<br><strong>Ocupación:</strong> Médico/a</td>
+        <td><span class="badge">Pop</span></td>
+        <td><ol><li>⁠Clarity — Zedd</li><li>⁠Smells Like Teen Spirit — Nirvana</li><li> ⁠Bad Romance — Lady Gaga</li><li>Age of Love — Charlotte de Witte</li><li>⁠Feeling Good — Nina Simone</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #7</strong></td>
+        <td><strong>Edad:</strong> 19 años<br><strong>Género:</strong> No binario<br><strong>Ocupación:</strong> Estudiante</td>
+        <td><span class="badge">Techno/Melodic</span></td>
+        <td><ol><li>⁠Smells Like Teen Spirit — Nirvana</li><li>Afterlife — Tale Of Us</li><li>⁠Blinding Lights — The Weeknd</li><li>⁠Clarity — Zedd</li><li>Fly Me to the Moon — Frank Sinatra</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #8</strong></td>
+        <td><strong>Edad:</strong> 31 años<br><strong>Género:</strong> Masculino<br><strong>Ocupación:</strong> Ingeniero/a</td>
+        <td><span class="badge">Rock</span></td>
+        <td><ol><li>What a Wonderful World — Louis Armstrong</li><li>⁠Clarity — Zedd</li><li>⁠Rolling in the Deep — Adele</li><li>Age of Love — Charlotte de Witte</li><li>Bohemian Rhapsody — Queen</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #9</strong></td>
+        <td><strong>Edad:</strong> 34 años<br><strong>Género:</strong> Masculino<br><strong>Ocupación:</strong> Ingeniero/a</td>
+        <td><span class="badge">Pop</span></td>
+        <td><ol><li>Bohemian Rhapsody — Queen</li><li>⁠Rolling in the Deep — Adele</li><li>Age of Love — Charlotte de Witte</li><li>Atlas — ARTBAT</li><li>What a Wonderful World — Louis Armstrong</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #10</strong></td>
+        <td><strong>Edad:</strong> 22 años<br><strong>Género:</strong> No binario<br><strong>Ocupación:</strong> Estudiante</td>
+        <td><span class="badge">Electrónica</span></td>
+        <td><ol><li>⁠Clarity — Zedd</li><li>⁠Smells Like Teen Spirit — Nirvana</li><li>⁠Blinding Lights — The Weeknd</li><li>⁠Rolling in the Deep — Adele</li><li>Animals — Martin Garrix</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #11</strong></td>
+        <td><strong>Edad:</strong> 38 años<br><strong>Género:</strong> No binario<br><strong>Ocupación:</strong> Ingeniero/a</td>
+        <td><span class="badge">Trip-Hop</span></td>
+        <td><ol><li>Bohemian Rhapsody — Queen</li><li>⁠Rolling in the Deep — Adele</li><li>Take Five — Dave Brubeck</li><li>Age of Love — Charlotte de Witte</li><li>Canon in D — Johann Pachelbel</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #12</strong></td>
+        <td><strong>Edad:</strong> 26 años<br><strong>Género:</strong> Femenino<br><strong>Ocupación:</strong> Docente</td>
+        <td><span class="badge">Pop</span></td>
+        <td><ol><li>⁠Clarity — Zedd</li><li>Age of Love — Charlotte de Witte</li><li>⁠Smells Like Teen Spirit — Nirvana</li><li>⁠Rolling in the Deep — Adele</li><li> ⁠Bad Romance — Lady Gaga</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #13</strong></td>
+        <td><strong>Edad:</strong> 26 años<br><strong>Género:</strong> Masculino<br><strong>Ocupación:</strong> Docente</td>
+        <td><span class="badge">Techno/Melodic</span></td>
+        <td><ol><li>⁠Clarity — Zedd</li><li>⁠Rolling in the Deep — Adele</li><li>What a Wonderful World — Louis Armstrong</li><li> ⁠Bad Romance — Lady Gaga</li><li>Age of Love — Charlotte de Witte</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #14</strong></td>
+        <td><strong>Edad:</strong> 31 años<br><strong>Género:</strong> No binario<br><strong>Ocupación:</strong> Médico/a</td>
+        <td><span class="badge">Trip-Hop</span></td>
+        <td><ol><li>Bohemian Rhapsody — Queen</li><li>⁠Rolling in the Deep — Adele</li><li>Age of Love — Charlotte de Witte</li><li>Atlas — ARTBAT</li><li>Consciousness — Anyma</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #15</strong></td>
+        <td><strong>Edad:</strong> 23 años<br><strong>Género:</strong> Prefiero no decirlo<br><strong>Ocupación:</strong> Estudiante</td>
+        <td><span class="badge">Electrónica</span></td>
+        <td><ol><li>⁠Clarity — Zedd</li><li>⁠Smells Like Teen Spirit — Nirvana</li><li>Age of Love — Charlotte de Witte</li><li> ⁠Bad Romance — Lady Gaga</li><li>⁠Blinding Lights — The Weeknd</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #16</strong></td>
+        <td><strong>Edad:</strong> 22 años<br><strong>Género:</strong> Femenino<br><strong>Ocupación:</strong> Estudiante</td>
+        <td><span class="badge">Techno/Melodic</span></td>
+        <td><ol><li>⁠Clarity — Zedd</li><li>⁠Rolling in the Deep — Adele</li><li>Animals — Martin Garrix</li><li>⁠Blinding Lights — The Weeknd</li><li>What a Wonderful World — Louis Armstrong</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #17</strong></td>
+        <td><strong>Edad:</strong> 30 años<br><strong>Género:</strong> Masculino<br><strong>Ocupación:</strong> Estudiante</td>
+        <td><span class="badge">Techno/Melodic</span></td>
+        <td><ol><li>Bohemian Rhapsody — Queen</li><li>⁠Clarity — Zedd</li><li>What a Wonderful World — Louis Armstrong</li><li>⁠Sweet Child o’ Mine — Guns N’ Roses</li><li>⁠Rolling in the Deep — Adele</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #18</strong></td>
+        <td><strong>Edad:</strong> 37 años<br><strong>Género:</strong> Masculino<br><strong>Ocupación:</strong> Ingeniero/a</td>
+        <td><span class="badge">Clásica</span></td>
+        <td><ol><li>Atlas — ARTBAT</li><li>⁠Rolling in the Deep — Adele</li><li>Bohemian Rhapsody — Queen</li><li>⁠The Four Seasons — Antonio Vivaldi</li><li>Age of Love — Charlotte de Witte</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #19</strong></td>
+        <td><strong>Edad:</strong> 38 años<br><strong>Género:</strong> No binario<br><strong>Ocupación:</strong> Administrador/a</td>
+        <td><span class="badge">Trip-Hop</span></td>
+        <td><ol><li>Bohemian Rhapsody — Queen</li><li>⁠Rolling in the Deep — Adele</li><li>Take Five — Dave Brubeck</li><li>Age of Love — Charlotte de Witte</li><li>Canon in D — Johann Pachelbel</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #20</strong></td>
+        <td><strong>Edad:</strong> 32 años<br><strong>Género:</strong> Masculino<br><strong>Ocupación:</strong> Estudiante</td>
+        <td><span class="badge">Clásica</span></td>
+        <td><ol><li>Age of Love — Charlotte de Witte</li><li>Atlas — ARTBAT</li><li>Bohemian Rhapsody — Queen</li><li>⁠Sweet Child o’ Mine — Guns N’ Roses</li><li>⁠Rolling in the Deep — Adele</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #21</strong></td>
+        <td><strong>Edad:</strong> 29 años<br><strong>Género:</strong> Femenino<br><strong>Ocupación:</strong> Diseñador/a</td>
+        <td><span class="badge">Jazz</span></td>
+        <td><ol><li>What a Wonderful World — Louis Armstrong</li><li>Bohemian Rhapsody — Queen</li><li>⁠Rolling in the Deep — Adele</li><li>⁠Clarity — Zedd</li><li>⁠Sweet Child o’ Mine — Guns N’ Roses</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #22</strong></td>
+        <td><strong>Edad:</strong> 32 años<br><strong>Género:</strong> No binario<br><strong>Ocupación:</strong> Administrador/a</td>
+        <td><span class="badge">Techno/Melodic</span></td>
+        <td><ol><li>Bohemian Rhapsody — Queen</li><li>⁠Sweet Child o’ Mine — Guns N’ Roses</li><li>Atlas — ARTBAT</li><li>Age of Love — Charlotte de Witte</li><li>What a Wonderful World — Louis Armstrong</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #23</strong></td>
+        <td><strong>Edad:</strong> 22 años<br><strong>Género:</strong> No binario<br><strong>Ocupación:</strong> Ingeniero/a</td>
+        <td><span class="badge">Pop</span></td>
+        <td><ol><li>⁠Clarity — Zedd</li><li>⁠Smells Like Teen Spirit — Nirvana</li><li>⁠Rolling in the Deep — Adele</li><li>⁠Feeling Good — Nina Simone</li><li>⁠Blinding Lights — The Weeknd</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #24</strong></td>
+        <td><strong>Edad:</strong> 23 años<br><strong>Género:</strong> Prefiero no decirlo<br><strong>Ocupación:</strong> Docente</td>
+        <td><span class="badge">Trip-Hop</span></td>
+        <td><ol><li>Age of Love — Charlotte de Witte</li><li>⁠Blinding Lights — The Weeknd</li><li>⁠Smells Like Teen Spirit — Nirvana</li><li>⁠Rolling in the Deep — Adele</li><li>⁠Clarity — Zedd</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #25</strong></td>
+        <td><strong>Edad:</strong> 27 años<br><strong>Género:</strong> Prefiero no decirlo<br><strong>Ocupación:</strong> Docente</td>
+        <td><span class="badge">Trip-Hop</span></td>
+        <td><ol><li>Age of Love — Charlotte de Witte</li><li>What a Wonderful World — Louis Armstrong</li><li>⁠Clarity — Zedd</li><li>⁠Blinding Lights — The Weeknd</li><li>Bohemian Rhapsody — Queen</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #26</strong></td>
+        <td><strong>Edad:</strong> 44 años<br><strong>Género:</strong> Masculino<br><strong>Ocupación:</strong> Diseñador/a</td>
+        <td><span class="badge">Clásica</span></td>
+        <td><ol><li>⁠The Four Seasons — Antonio Vivaldi</li><li>Bohemian Rhapsody — Queen</li><li>What a Wonderful World — Louis Armstrong</li><li>⁠Feeling Good — Nina Simone</li><li>⁠Rolling in the Deep — Adele</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #27</strong></td>
+        <td><strong>Edad:</strong> 22 años<br><strong>Género:</strong> Prefiero no decirlo<br><strong>Ocupación:</strong> Docente</td>
+        <td><span class="badge">Rock</span></td>
+        <td><ol><li>⁠Smells Like Teen Spirit — Nirvana</li><li>⁠Clarity — Zedd</li><li>⁠Rolling in the Deep — Adele</li><li>⁠Blinding Lights — The Weeknd</li><li>What a Wonderful World — Louis Armstrong</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #28</strong></td>
+        <td><strong>Edad:</strong> 31 años<br><strong>Género:</strong> Femenino<br><strong>Ocupación:</strong> Ingeniero/a</td>
+        <td><span class="badge">Techno/Melodic</span></td>
+        <td><ol><li>Atlas — ARTBAT</li><li>⁠Clarity — Zedd</li><li>Bohemian Rhapsody — Queen</li><li>⁠Sweet Child o’ Mine — Guns N’ Roses</li><li>Age of Love — Charlotte de Witte</li></ol></td>
+    </tr>
+    
+    <tr>
+        <td><strong>Usuario #29</strong></td>
+        <td><strong>Edad:</strong> 36 años<br><strong>Género:</strong> No binario<br><strong>Ocupación:</strong> Administrador/a</td>
+        <td><span class="badge">Clásica</span></td>
+        <td><ol><li>⁠Rolling in the Deep — Adele</li><li>Bohemian Rhapsody — Queen</li><li>Atlas — ARTBAT</li><li>Age of Love — Charlotte de Witte</li><li>⁠The Four Seasons — Antonio Vivaldi</li></ol></td>
+    </tr>
+    
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Análisis de Datos y Cultura Musical • Desarrollado con Python, Pandas y CSS Cordon</p>
+    </footer>
+
+</body>
+</html>
